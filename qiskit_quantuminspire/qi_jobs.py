@@ -210,7 +210,7 @@ class QIJob(QIBaseJob):
             if language is None:
                 raise RuntimeError("No cqasm v3.0 language id returned by the platform")
 
-            team_member_id = settings.auths[settings.default_host].team_member_id
+            team_member_id = settings.active_auth_settings.team_member_id
             assert isinstance(team_member_id, int)
 
             project = await self._create_project(api_client, team_member_id)

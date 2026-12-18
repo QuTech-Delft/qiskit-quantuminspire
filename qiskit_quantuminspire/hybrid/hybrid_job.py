@@ -40,7 +40,7 @@ class QIHybridJob(QIBaseJob):
             transpiled_circuit = transpile(circuit_data.circuit, backend=self.backend())
             circuit_str = cqasm.dumps(transpiled_circuit)
             result = self._quantum_interface.execute_circuit(
-                circuit_str, options.get("shots"), raw_data_enabled=options.get("memory")
+                circuit_str, int(options["shots"]), raw_data_enabled=bool(options["memory"])
             )
 
             # Store retrieved results in format expected by Job
