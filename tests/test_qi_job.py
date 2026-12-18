@@ -391,6 +391,26 @@ def test_job_status(
     assert status == JobStatus.QUEUED
 
 
+def test_job_status_unknown_batch_job_status_returns_error(
+    mock_api_client: MagicMock,
+    mock_language_api: MagicMock,
+    mock_project_api: MagicMock,
+    mock_algorithms_api: MagicMock,
+    mock_commits_api: MagicMock,
+    mock_files_api: MagicMock,
+    mock_batchjob_api: MagicMock,
+    mock_job_api: MagicMock,
+    backend: MagicMock,
+) -> None:
+    qc = QuantumCircuit()
+    job = QIJob(run_input=qc, backend=backend)
+    mock_batchjob_api.read_batch_jobs_batch_jobs_get.return_value.items[0].status = "failed"
+
+    status = job.status()
+
+    assert status == JobStatus.ERROR
+
+
 def test_serialize_deserialize(backend: MagicMock) -> None:
     # Arrange
     qc1 = QuantumCircuit(3)
