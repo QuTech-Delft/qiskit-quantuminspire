@@ -396,7 +396,7 @@ class QIJob(QIBaseJob):
         }
 
         batch_job = run_async(self._fetch_batchjob_status())
-        return status_map[batch_job.status]
+        return status_map.get(batch_job.status, JobStatus.ERROR)
 
     async def _fetch_batchjob_status(self) -> BatchJob:
         async with ApiClient(config()) as api_client:
